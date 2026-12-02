@@ -2,20 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>mikado line</title>
 <link rel="icon" href="data:,">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="./fonts/DMSans-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="./assets/index-CEz_vMgi.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-fGDS7TFb.css">
+  <script type="module" crossorigin src="./assets/index-2_flsKJo.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-V94g_1ZN.css">
 </head>
 <body>
 <div id="app">
 <header>
-<div class="lv"><button class="ib" id="menuBtn" aria-label="Menu" data-i18n-aria="aria.menu"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg></button>
-<div><div class="num" id="lvNum">1</div><div class="sub" id="lvName"></div></div></div>
-<div class="count"><div><b id="cnt"></b><div class="sub" id="wob"></div></div><svg id="ring" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Progress"></svg></div>
+<div class="lv"><button class="pauseBtn" id="menuBtn"><span class="disc"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v14M15 5v14"/></svg></span><span data-i18n="hud.pause">pause</span></button></div>
+<div class="sign"><div class="num" id="lvNum"></div><div class="sub" id="lvName"></div><div class="ruleTags" id="lvRules"></div></div>
+<div class="count"><div class="countText"><b id="cnt"></b><div class="sub" id="wob"></div></div><svg id="ring" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="Progress"></svg><button class="tokenPill" id="hudTokens" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5v9M8.8 10.2l3.2-2.7 3.2 2.7"/></svg><b></b><span class="plus" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#f3f0e9" stroke-width="2" stroke-linecap="round"><path d="M5 1.5v7M1.5 5h7"/></svg></span></button></div>
 </header>
 <div id="boardWrap"><svg id="board" viewBox="0 0 390 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Game board of crossing coloured lines" data-i18n-aria="aria.board"></svg><div id="toast" role="status" aria-live="polite"></div></div>
 <svg id="rack" viewBox="0 0 390 76" role="img" aria-label="Rack"></svg>
@@ -23,17 +23,17 @@
 <div id="ruleCard" role="status" hidden><svg id="ruleGlyph" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"></svg><div><div class="sub" id="ruleLabel"></div><div id="ruleText"></div></div></div>
 <footer>
 <div class="tools">
-<button class="tool" id="tTweez" aria-pressed="false" aria-label="Tweezers: lift any line, even a covered one" data-i18n-aria="aria.tweezers"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l3.2 12.5M16 3l-3.2 12.5"/><path d="M11.2 15.5L12 21l.8-5.5"/></svg><span id="nTweez"></span></button>
-<button class="tool" id="tMag" aria-label="Magnet: pull a matching line into the rack" data-i18n-aria="aria.magnet"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v8a6 6 0 0 0 12 0V4"/><path d="M6 8h3M15 8h3"/></svg><span id="nMag"></span></button>
-<button class="tool" id="tHint" aria-label="hint: show the next move" data-i18n-aria="aria.hint"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><path d="M8 16l8-8"/><path d="M11 7h6v6"/></svg><span id="nHint"></span></button>
-<button class="tool" id="tLens" aria-label="Inspect: show every free line" data-i18n-aria="aria.inspect"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg><span id="nLens"></span></button>
+<button class="tool" id="tTweez" aria-pressed="false" aria-label="tweezers" data-i18n-aria="aria.tweezers"><span class="top"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(30 12 12)"><rect x="9.6" y="1.6" width="4.8" height="3.6" rx="1" fill="#24221f" stroke-width="1.2"/><path d="M10.4 5.2L6.6 17.4l1.6 4M13.6 5.2l3.8 12.2-1.6 4"/></g></svg><span class="n" id="nTweez"></span></span><small data-i18n="tool.tweezers">tweezers</small></button>
+<button class="tool" id="tMag" aria-label="magnet" data-i18n-aria="aria.magnet"><span class="top"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 8v4.2a6.8 6.8 0 0 0 13.6 0V8"/><path d="M3.4 2.6h3.6v4.6H3.4zM17 2.6h3.6v4.6H17z" fill="#24221f" stroke-width="1.2"/></svg><span class="n" id="nMag"></span></span><small data-i18n="tool.magnet">magnet</small></button>
+<button class="tool" id="tHint" aria-label="hint" data-i18n-aria="aria.hint"><span class="top"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2.6" fill="#24221f" stroke="none"/><path d="M8 16c2.5-3.5 5.5-6.2 9.2-8.2" stroke-dasharray="2.2 2.8"/><path d="M14.4 5.4l4.6 1.4-1.6 4.5"/></svg><span class="n" id="nHint"></span></span><small data-i18n="tool.hint">hint</small></button>
 </div>
 <button class="chip" id="showWay" hidden data-i18n="help.showTheWay">show the way</button>
-<button class="tool" id="tUndo" aria-label="Undo last move" data-i18n-aria="aria.undo"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span id="nUndo"></span></button>
+<button class="tool" id="tUndo" aria-label="undo" data-i18n-aria="aria.undo"><span class="top"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span class="n" id="nUndo"></span></span><small data-i18n="tool.undo">undo</small></button>
 </footer>
 <svg id="fly" aria-hidden="true"></svg>
 
 <section class="over" id="win" role="dialog" aria-modal="true" aria-labelledby="winT">
+<button class="ib homeBtn" id="winHome" hidden aria-label="home" data-i18n-aria="aria.home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/></svg></button>
 <button class="ib" id="winShare" aria-label="share a picture of this level" data-i18n-aria="aria.share"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5"/><path d="M5 13v6h14v-6"/></svg></button>
 <svg id="ghost" viewBox="0 0 390 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
 <div class="winLv" id="winLv"></div>
@@ -47,22 +47,39 @@
 </section>
 
 <section class="over" id="lose" role="dialog" aria-modal="true" aria-labelledby="loseT">
+<button class="ib homeBtn" id="loseHome" hidden aria-label="home" data-i18n-aria="aria.home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/></svg></button>
 <svg id="loseBoard" viewBox="0 0 390 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
 <svg id="loseRack" viewBox="0 0 390 80" aria-hidden="true"></svg>
 <h2 id="loseT"></h2>
 <p id="loseP"></p>
 <div id="loseTrail" hidden><svg id="loseTrailSvg" height="32" aria-hidden="true"></svg><div class="sub" data-i18n="lose.trailCaption">the last move that could still be won is ringed</div></div>
 <div class="row loseRow"><button class="txt" id="loseUndo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span data-i18n="lose.undo">undo</span><span class="left" id="loseLeft"></span></button><button class="pill" id="loseRetry" data-i18n="lose.retry">try again</button></div>
+<div id="loseOffers" hidden>
+<div class="loseOffer" id="loseBack" hidden><span data-i18n="lose.offer.back">take back the last move</span><div class="loseBtns"><button class="ghostBtn" id="loseBackBuy"></button><button class="ghostBtn" id="loseBackAd" hidden></button></div></div>
+<div class="loseOffer" id="loseSlot" hidden><span data-i18n="lose.offer.slot">one more rack slot</span><div class="loseBtns"><button class="ghostBtn" id="loseSlotBuy"></button><button class="ghostBtn" id="loseSlotAd" hidden></button></div></div>
+<div class="sub" id="loseHave"></div>
+</div>
 </section>
 
 <section class="over" id="home" role="dialog" aria-modal="true" aria-labelledby="homeT">
-<div class="homeTop"><svg aria-hidden="true" width="110" height="66" viewBox="0 0 140 84" style="display:block"><line x1="18" y1="70" x2="120" y2="6" stroke="#f3f0e9" stroke-width="16" stroke-linecap="round"/><line x1="18" y1="70" x2="120" y2="6" stroke="#e2382b" stroke-width="9" stroke-linecap="round"/><line x1="6" y1="22" x2="126" y2="66" stroke="#f3f0e9" stroke-width="16" stroke-linecap="round"/><line x1="6" y1="22" x2="126" y2="66" stroke="#2a6fd6" stroke-width="9" stroke-linecap="round"/><line x1="44" y1="4" x2="96" y2="80" stroke="#f3f0e9" stroke-width="16" stroke-linecap="round"/><line x1="44" y1="4" x2="96" y2="80" stroke="#f2b400" stroke-width="9" stroke-linecap="round"/><circle cx="18" cy="70" r="6.5" fill="#fff" stroke="#24221f" stroke-width="2.6"/><rect x="120.3" y="60.3" width="11.4" height="11.4" fill="#fff" stroke="#24221f" stroke-width="2.6" stroke-linejoin="round"/><path d="M96,72.9 L102.8,84.9 L89.2,84.9Z" fill="#fff" stroke="#24221f" stroke-width="2.6" stroke-linejoin="round"/></svg><h2 id="homeT" class="homeName" data-i18n="app.title">mikado line</h2><p data-i18n="home.tagline">one line at a time</p></div>
-<button class="homeDaily" id="homeDaily" hidden><svg aria-hidden="true" width="40" height="16" viewBox="0 0 40 16"><line x1="8" y1="8" x2="32" y2="8" stroke="#f07b1e" stroke-width="5"/><circle cx="8" cy="8" r="5.5" fill="#fff" stroke="#24221f" stroke-width="2.4"/><circle cx="32" cy="8" r="5.5" fill="#fff" stroke="#24221f" stroke-width="2.4"/></svg><span class="homeDailyT" data-i18n="daily.title">daily line</span><span class="sub" id="homeDailyState"></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8d8a83" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-<div class="homeHead"><div class="homeTitle"><h3 id="homeLine"></h3><span class="sub" id="homeOf"></span></div><button class="txt homeMapBtn" id="homeMapBtn" data-i18n="map.open">all lines</button></div>
+<div class="hubTop"><svg aria-hidden="true" width="58" height="35" viewBox="0 0 140 84"><line x1="18" y1="70" x2="120" y2="6" stroke="#f3f0e9" stroke-width="16" stroke-linecap="round"/><line x1="18" y1="70" x2="120" y2="6" stroke="#e2382b" stroke-width="9" stroke-linecap="round"/><line x1="6" y1="22" x2="126" y2="66" stroke="#f3f0e9" stroke-width="16" stroke-linecap="round"/><line x1="6" y1="22" x2="126" y2="66" stroke="#2a6fd6" stroke-width="9" stroke-linecap="round"/><line x1="44" y1="4" x2="96" y2="80" stroke="#f3f0e9" stroke-width="16" stroke-linecap="round"/><line x1="44" y1="4" x2="96" y2="80" stroke="#f2b400" stroke-width="9" stroke-linecap="round"/><circle cx="18" cy="70" r="6.5" fill="#fff" stroke="#24221f" stroke-width="2.6"/><rect x="120.3" y="60.3" width="11.4" height="11.4" fill="#fff" stroke="#24221f" stroke-width="2.6" stroke-linejoin="round"/><path d="M96,72.9 L102.8,84.9 L89.2,84.9Z" fill="#fff" stroke="#24221f" stroke-width="2.6" stroke-linejoin="round"/></svg><div class="hubNameCol"><h2 id="homeT" class="hubName" data-i18n="app.title">mikado line</h2><button class="tokenPill" id="homeTokens" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5v9M8.8 10.2l3.2-2.7 3.2 2.7"/></svg><b></b><span class="plus" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#f3f0e9" stroke-width="2" stroke-linecap="round"><path d="M5 1.5v7M1.5 5h7"/></svg></span></button></div><button class="hubIcon" id="homeHelp"><span class="disc"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.7"/><circle cx="12" cy="17.2" r=".6" fill="#24221f"/></svg></span><span data-i18n="hub.help">help</span></button><button class="hubIcon" id="homeSettings"><span class="disc"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></span><span data-i18n="hub.settings">settings</span></button></div>
+<div class="hubCard">
+<div class="homeHead"><div class="homeTitle"><h3 id="homeLine"></h3><span class="sub" id="homeOf"></span></div></div>
 <svg id="homeMap" viewBox="0 0 390 190" role="group" aria-label="line"></svg>
 <div class="sub homeReplay" id="homeReplay" data-i18n="home.replay">tap a won stop to play it again</div>
-<div class="homeFoot"><div><div class="sub" id="homeNext"></div><div class="homeLevel" id="homeLevel"></div></div><button class="pill homePlay" id="homePlay" aria-label="play" data-i18n-aria="aria.play"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#fff"/></svg></button></div>
-<nav class="tabs" id="homeTabs" hidden aria-label="sections" data-i18n-aria="aria.tabs"><button data-tab="play"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 19L19 5"/></svg><span data-i18n="tab.play">play</span></button><button data-tab="daily"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-i18n="tab.daily">daily</span></button><button data-tab="shop"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span data-i18n="tab.shop">shop</span></button></nav>
+<div class="sub homeNext" id="homeNext"></div>
+</div>
+<div class="hubRows">
+<button class="hubRow giftRow" id="homeGift" hidden><span class="hubRowIcon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/><path d="M15 6v2.5M15 11v2M15 15.5V18" stroke-width="1.8"/></svg></span><span class="hubRowText"><b data-i18n="gift.title">today's gift</b><span class="sub" data-i18n="gift.rowSub">a ticket is waiting</span></span><span class="giftDot" id="homeGiftDot" aria-hidden="true"></span><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<button class="shopTile" id="homeShop" hidden><span class="shopTileIcon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span><span class="shopTileText"><b data-i18n="shop.title">shop</b><span id="homeShopState"></span></span><span class="shopTileGo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
+<button class="hubRow" id="homeDaily"><span class="hubRowIcon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="hubRowText"><b data-i18n="daily.title">daily line</b><span class="sub" id="homeDailyState"></span></span><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><svg class="lock" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8d8a83" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+<button class="hubRow" id="homeMapBtn"><span class="hubRowIcon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c4-10 8 2 16-12"/><circle cx="4" cy="18" r="1.8" fill="#fff"/><circle cx="20" cy="6" r="1.8" fill="#fff"/><path d="M4 7h7"/><circle cx="4" cy="7" r="1.8" fill="#fff"/></svg></span><span class="hubRowText"><b data-i18n="map.open">all lines</b><span class="sub" id="homeMapBtnState"></span></span><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><svg class="lock" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8d8a83" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+
+</div>
+<div class="hubFoot">
+<button class="ghostBtn hubAlt" id="homeAlt" hidden></button>
+<button class="pill hubPlay" id="homePlay"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#fff"/></svg><span id="homeLevel"></span></button>
+</div>
 </section>
 
 <section class="over" id="lineDone" role="dialog" aria-modal="true" aria-labelledby="ldTitle">
@@ -72,6 +89,14 @@
 <div class="ldStarsRow"><span id="ldStars"></span><span class="sub" id="ldGoal"></span></div>
 <div id="ldRows"></div>
 <div class="ldFoot"><button class="pill" id="ldNext" data-i18n="lineDone.next">next line</button></div>
+</section>
+
+<section class="over" id="stop" role="dialog" aria-modal="true" aria-labelledby="stopT">
+<div class="stopHead"><div><div class="sub" data-i18n="stop.label">station stop</div><h2 id="stopT" data-i18n="stop.title">rush hour</h2></div><div class="stopClock"><b id="stopTime">30</b><span class="sub" data-i18n="stop.seconds">seconds</span></div></div>
+<div class="stopScore"><span id="stopSets"></span><span id="stopCoins"></span></div>
+<div class="stopBoardWrap"><svg id="stopBoard" viewBox="0 0 390 560" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Game board of crossing coloured lines" data-i18n-aria="aria.board"></svg></div>
+<svg id="stopRack" viewBox="0 0 390 76" role="img" aria-label="Rack"></svg>
+<div class="stopFoot"><p id="stopText" role="status"></p><button class="pill hubPlay" id="stopGo"></button></div>
 </section>
 
 <section class="over" id="howto" role="dialog" aria-modal="true" aria-labelledby="howtoT">
@@ -91,24 +116,30 @@
 </section>
 
 <section class="over" id="shop" role="dialog" aria-modal="true" aria-labelledby="shopT">
+<div class="shopHead">
 <button class="ib" id="shopBack" aria-label="back" data-i18n-aria="aria.back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-<div class="shopHead"><h2 id="shopT" data-i18n="shop.title">shop</h2><span id="shopTokens"></span></div>
-<p data-i18n="shop.tagline">tools and calm. tokens come only from playing.</p>
+<h2 id="shopT" data-i18n="shop.title">shop</h2>
+<div class="shopPill"><span class="shopWallet" id="shopWallet" role="img"><b id="shopTokens"></b></span><button class="plus" id="shopPlus" aria-label="coin packs" data-i18n-aria="aria.tokenPacks">+</button></div>
+</div>
+<div class="shopScroll" id="shopScroll">
 <div class="shopNote" id="shopOffline" hidden data-i18n="shop.offline">the store cannot be reached right now. everything you own still works.</div>
 <div id="shopList"></div>
-<button class="txt" id="shopRestore" data-i18n="shop.restore">restore purchases</button>
-<nav class="tabs" id="shopTabs" hidden aria-label="sections" data-i18n-aria="aria.tabs"><button data-tab="play"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 19L19 5"/></svg><span data-i18n="tab.play">play</span></button><button data-tab="daily"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-i18n="tab.daily">daily</span></button><button data-tab="shop"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span data-i18n="tab.shop">shop</span></button></nav>
+<button class="restore" id="shopRestore"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4h4"/></svg><span data-i18n="shop.restore">restore purchases</span></button>
+<p class="shopLegal" data-i18n="shop.legal">digital items arrive at once. prices include vat.</p>
+<div class="shopLinks" id="shopLinks" hidden><button data-legal="terms" data-i18n="legal.terms">terms of use</button><button data-legal="withdrawal" data-i18n="legal.withdrawal">withdrawal</button></div>
+</div>
 </section>
 
 <section class="over" id="dataCard" role="dialog" aria-modal="true" aria-labelledby="dataT">
 <div style="margin-top:auto"></div>
 <h2 id="dataT" data-i18n="data.title">help make better levels?</h2>
-<p data-i18n="data.text">the game can send how levels are played: tries, wins, wobbles and time. no name, no contacts, nothing for ads. you can change this in settings.</p>
+<p data-i18n="data.text">the game can send how levels are played: tries, wins, wobbles and time, the help and tools used, shop visits and purchases, and crash reports. no name, no contacts, nothing for ads. you can change this in settings.</p>
 <div style="margin-bottom:auto"></div>
 <div class="row dataRow"><button class="ghostBtn" id="dataNo" data-i18n="data.no">no thanks</button><button class="ghostBtn" id="dataYes" data-i18n="data.yes">yes, send</button></div>
 </section>
 
 <section class="over" id="daily" role="dialog" aria-modal="true" aria-labelledby="dailyT">
+<button class="ib" id="dailyBack" aria-label="back" data-i18n-aria="aria.back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
 <h2 id="dailyT" data-i18n="daily.title">daily line</h2>
 <p class="sub dailySub" data-i18n="daily.sub">a new board every morning</p>
 <div class="dailyHead"><button class="ib" id="dailyPrev" aria-label="previous month" data-i18n-aria="aria.prevMonth"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h3 id="dailyMonth"></h3><button class="ib" id="dailyNext" aria-label="next month" data-i18n-aria="aria.nextMonth"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="sub dailyRun" id="dailyRun"></span></div>
@@ -116,10 +147,10 @@
 <div class="dailyLegend sub"><span id="dailyLegendRun"><svg width="34" height="12" viewBox="0 0 34 12" aria-hidden="true"><line x1="6" y1="6" x2="28" y2="6" stroke="#f07b1e" stroke-width="5" stroke-linecap="round"/><circle cx="6" cy="6" r="4.5" fill="#fff" stroke="#24221f" stroke-width="2"/><circle cx="28" cy="6" r="4.5" fill="#fff" stroke="#24221f" stroke-width="2"/></svg><span data-i18n="daily.legendRun">current run</span></span><span id="dailyLegendRest"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="#fff" stroke="#f07b1e" stroke-width="2"/></svg><span data-i18n="daily.legendRest">rest day</span></span><span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3" fill="#d9d4ca"/></svg><span data-i18n="daily.legendOpen">not played</span></span></div>
 <div class="sub dailyWeek" id="dailyWeek"></div>
 <div class="dailyFoot"><svg id="dailyThumb" viewBox="0 0 390 560" aria-hidden="true"></svg><div class="dailyFootText"><div class="sub" id="dailyToday"></div><div class="dailyLines" id="dailyLines"></div></div><button class="pill homePlay" id="dailyPlay" aria-label="play today's board" data-i18n-aria="aria.dailyPlay"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#fff"/></svg></button></div>
-<nav class="tabs" id="dailyTabs" hidden aria-label="sections" data-i18n-aria="aria.tabs"><button data-tab="play"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 19L19 5"/></svg><span data-i18n="tab.play">play</span></button><button data-tab="daily"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-i18n="tab.daily">daily</span></button><button data-tab="shop"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span data-i18n="tab.shop">shop</span></button></nav>
 </section>
 
 <section class="over" id="dailyDone" role="dialog" aria-modal="true" aria-labelledby="ddTitle">
+<button class="ib homeBtn" id="ddHome" hidden aria-label="home" data-i18n-aria="aria.home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/></svg></button>
 <div class="ldHead"><div class="sub" id="ddDate"></div><h2 id="ddTitle" data-i18n="dailyDone.title">daily line done</h2></div>
 <div class="ddStarsRow"><svg id="ddStars" width="88" height="24" viewBox="0 0 88 24" role="img" aria-label="stars"></svg><span class="sub" id="ddWobbles"></span></div>
 <div id="ddRows"></div>
@@ -174,27 +205,37 @@
 <div id="settingsList"></div>
 </section>
 
+<section class="over" id="legal" role="dialog" aria-modal="true" aria-labelledby="legalT">
+<button class="ib" id="legalBack" aria-label="back" data-i18n-aria="aria.back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<h2 id="legalT"></h2>
+<div id="legalText"></div>
+</section>
+
 <div id="scrim"></div>
 <div id="scrimShop"></div>
-<div class="bsheet" id="toolSheet" hidden role="dialog" aria-modal="true" aria-labelledby="toolTitle"><div class="grab" aria-hidden="true"></div><h3 id="toolTitle"></h3><p id="toolText"></p><div class="row"><button class="pill" id="toolBuy"></button><button class="ghostBtn" id="toolShop" data-i18n="sheet.moreInShop">more in the shop</button></div><div class="sub" id="toolHave"></div><button class="txt" id="toolClose" data-i18n="sheet.close">close</button></div>
+<div class="bsheet" id="toolSheet" hidden role="dialog" aria-modal="true" aria-labelledby="toolTitle"><div class="grab" aria-hidden="true"></div><h3 id="toolTitle"></h3><p id="toolText"></p><div class="row"><button class="pill" id="toolBuy"></button><button class="ghostBtn" id="toolShop" data-i18n="sheet.moreInShop">more in the shop</button></div><button class="ghostBtn" id="toolAd" hidden></button><div class="sub" id="toolHave"></div><button class="txt" id="toolClose" data-i18n="sheet.close">close</button></div>
 <div class="bsheet" id="lineSheet" hidden role="dialog" aria-modal="true" aria-labelledby="lineTitle"><div class="grab" aria-hidden="true"></div><div class="row" style="justify-content:space-between;align-items:baseline"><h3 id="lineTitle"></h3><span class="sub" id="lineStars"></span></div><div id="lineLevels"></div><button class="txt" id="lineClose" data-i18n="sheet.close">close</button></div>
 <div class="bsheet" id="confirmSheet" hidden role="dialog" aria-modal="true" aria-labelledby="confirmTitle"><div class="grab" aria-hidden="true"></div><h3 id="confirmTitle"></h3><p id="confirmText"></p><div class="row"><button class="ghostBtn" id="confirmNo" data-i18n="confirm.back">back</button><button class="pill" id="confirmYes"></button></div></div>
+<div class="bsheet" id="tokenSheet" hidden role="dialog" aria-modal="true" aria-labelledby="tokenTitle"><div class="grab" aria-hidden="true"></div><h3 id="tokenTitle" data-i18n="sheet.tokensTitle">more coins</h3><div class="sub" id="tokenHave"></div><div id="tokenList"></div><button class="txt" id="tokenClose" data-i18n="sheet.close">close</button></div>
+<div class="bsheet" id="giftSheet" hidden role="dialog" aria-modal="true" aria-labelledby="giftTitle"><div class="grab" aria-hidden="true"></div><h3 id="giftTitle" tabindex="-1" data-i18n="gift.title">today's gift</h3><div class="giftProgress" id="giftProgress" role="img"><span id="giftStops"></span><span class="giftAway" id="giftAway"></span></div><div class="giftScene" id="giftScene"><p id="giftText"></p><div class="giftDeco" id="giftDeco"></div><div class="giftTickets" id="giftTickets"></div></div><div class="giftResult" id="giftResult" aria-live="polite"></div><div class="giftOdds" id="giftOdds" hidden></div><div class="giftFoot"><button class="txt" id="giftOddsBtn" data-i18n="gift.inside" aria-expanded="false" aria-controls="giftOdds">what's inside</button><button class="pill" id="giftClose" data-i18n="sheet.close">close</button></div></div>
 <div class="bsheet" id="buySheet" hidden role="dialog" aria-modal="true" aria-labelledby="buyTitle"><div class="grab" aria-hidden="true"></div><h3 id="buyTitle"></h3><p id="buyText"></p><button class="pill" id="buyClose" data-i18n="sheet.done">done</button></div>
 <div id="sheet" role="dialog" aria-label="Menu" data-i18n-aria="aria.menu">
 <div class="grab" aria-hidden="true"></div>
 <div class="sheetHead"><b id="sheetLv"></b><span class="sub" id="sheetSub"></span></div>
 <svg id="sheetLine" viewBox="0 0 350 36" aria-hidden="true"></svg>
-<div class="stops">
-<button class="item" id="mResume"><span data-i18n="pause.resume">resume</span><span class="sub" data-i18n="pause.here" aria-hidden="true">you are here</span></button>
-<button class="item" id="mHome" hidden data-i18n="pause.home">home</button>
-<button class="item" id="mLevels" data-i18n="pause.allLevels">all levels</button>
-<button class="item" id="mRestart" data-i18n="pause.restart">restart level</button>
-<button class="item" id="mHowTo" data-i18n="pause.howTo">how to play</button>
-<button class="item" id="mSettings"><span data-i18n="pause.settings">settings</span><span class="sub" aria-hidden="true">›</span></button>
-<button class="item" id="mSound" aria-pressed="true"><span data-i18n="pause.sound">sound</span><span id="soundLbl"></span></button>
-<button class="item" id="mHaptics" aria-pressed="true"><span data-i18n="pause.vibration">vibration</span><span id="hapticsLbl"></span></button>
-<button class="item" id="mResults" hidden data-i18n="pause.sendResults">send results</button>
-<button class="item" id="mDebug" hidden><span data-i18n="pause.debug">debug overlay</span><span class="sub" id="debugLbl">off</span></button>
+<button class="pill hubPlay" id="mResume"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#fff"/></svg><span data-i18n="pause.resume">resume</span></button>
+<div class="hubRows">
+<button class="hubRow" id="mHome" hidden><span class="hubRowIcon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/></svg></span><span class="hubRowText"><b data-i18n="pause.home">home</b></span></button>
+<button class="hubRow" id="mLevels"><span class="hubRowIcon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span><span class="hubRowText"><b data-i18n="pause.allLevels">all levels</b></span></button>
+<button class="hubRow" id="mRestart"><span class="hubRowIcon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4h4"/></svg></span><span class="hubRowText"><b data-i18n="pause.restart">restart level</b></span></button>
+<button class="hubRow" id="mHowTo"><span class="hubRowIcon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.7"/><circle cx="12" cy="17.2" r=".6" fill="#24221f"/></svg></span><span class="hubRowText"><b data-i18n="pause.howTo">how to play</b></span></button>
+<button class="hubRow" id="mSettings"><span class="hubRowIcon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></span><span class="hubRowText"><b data-i18n="pause.settings">settings</b></span><svg class="chev" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<button class="hubRow" id="mSound" aria-pressed="true"><span class="hubRowIcon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span class="hubRowText"><b data-i18n="pause.sound">sound</b></span><span id="soundLbl"></span></button>
+<button class="hubRow" id="mHaptics" aria-pressed="true"><span class="hubRowIcon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3.5" width="8" height="17" rx="2"/><path d="M4.5 9v6M19.5 9v6"/></svg></span><span class="hubRowText"><b data-i18n="pause.vibration">vibration</b></span><span id="hapticsLbl"></span></button>
+<button class="hubRow" id="mResults" hidden><span class="hubRowIcon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M5 13v6.5h14V13"/></svg></span><span class="hubRowText"><b data-i18n="pause.sendResults">send results</b></span></button>
+<button class="hubRow" id="mDebug" hidden><span class="hubRowIcon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg></span><span class="hubRowText"><b data-i18n="pause.debug">debug overlay</b></span><span class="sub" id="debugLbl">off</span></button>
+<button class="hubRow" id="mAllOpen" hidden aria-pressed="false"><span class="hubRowIcon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg></span><span class="hubRowText"><b data-i18n="pause.allOpen">all levels open</b></span><span class="sub" id="allOpenLbl">off</span></button>
+<button class="hubRow" id="mStartOver" hidden><span class="hubRowIcon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#24221f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M9.5 7V4.5h5V7M7 7l1 13h8l1-13"/></svg></span><span class="hubRowText"><b data-i18n="pause.startOver">start over</b></span></button>
 </div>
 </div>
 </div>
